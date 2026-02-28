@@ -15,10 +15,10 @@ export function updateCamera(cam: Camera, target: Vec2, dt: number) {
   cam.pos = vlerp(cam.pos, target, 1 - Math.pow(0.001, dt));
 
   if (cam.shake > 0) {
-    cam.shake *= Math.pow(0.02, dt);
+    cam.shake *= Math.pow(0.005, dt); // faster decay — shake dissipates quickly
     cam.shakeX = (Math.random() - 0.5) * cam.shake * 2;
     cam.shakeY = (Math.random() - 0.5) * cam.shake * 2;
-    if (cam.shake < 0.3) cam.shake = 0;
+    if (cam.shake < 0.2) cam.shake = 0;
   } else {
     cam.shakeX = 0;
     cam.shakeY = 0;
@@ -26,7 +26,7 @@ export function updateCamera(cam: Camera, target: Vec2, dt: number) {
 }
 
 export function addShake(cam: Camera, amount: number) {
-  cam.shake = Math.min(cam.shake + amount, 20);
+  cam.shake = Math.min(cam.shake + amount, 10); // lower cap prevents seizure-level shake
 }
 
 export function applyCamera(ctx: CanvasRenderingContext2D, cam: Camera, canvasW: number, canvasH: number) {

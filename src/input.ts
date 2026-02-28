@@ -4,7 +4,7 @@ export function initInput() {
   window.addEventListener("keydown", (e) => {
     keys.add(e.code);
     // Prevent scrolling with arrow keys / space
-    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "Tab"].includes(e.code)) {
       e.preventDefault();
     }
   });

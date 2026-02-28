@@ -39,7 +39,7 @@ export function updateXpOrbs(orbs: XpOrb[], player: Player, dt: number): number 
     if (dist < player.pickupRadius || orb.magnetized) {
       orb.magnetized = true;
       const dir = vnorm(vsub(player.pos, orb.pos));
-      const pullSpeed = 400 + (player.pickupRadius - dist) * 3;
+      const pullSpeed = Math.max(200, 400 + (player.pickupRadius - dist) * 3);
       orb.vel = vscale(dir, pullSpeed);
     } else {
       // Friction

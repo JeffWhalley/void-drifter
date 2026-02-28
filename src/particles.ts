@@ -57,10 +57,20 @@ export function updateParticles(dt: number) {
 export function drawParticles(ctx: CanvasRenderingContext2D) {
   for (const p of pool) {
     const alpha = p.life / p.maxLife;
+    const r = p.size * (0.4 + alpha * 0.6);
+
+    // Soft outer halo — larger, dimmer circle (no gradient, just alpha)
+    ctx.globalAlpha = alpha * 0.25;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.pos.x, p.pos.y, r * 1.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bright core
     ctx.globalAlpha = alpha;
     ctx.fillStyle = p.color;
     ctx.beginPath();
-    ctx.arc(p.pos.x, p.pos.y, p.size * alpha, 0, Math.PI * 2);
+    ctx.arc(p.pos.x, p.pos.y, r, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.globalAlpha = 1;

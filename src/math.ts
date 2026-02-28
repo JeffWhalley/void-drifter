@@ -52,6 +52,14 @@ export function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }
 
+export function lerpAngle(a: number, b: number, t: number): number {
+  let diff = b - a;
+  // Wrap to [-PI, PI]
+  while (diff > Math.PI) diff -= Math.PI * 2;
+  while (diff < -Math.PI) diff += Math.PI * 2;
+  return a + diff * t;
+}
+
 export function randRange(min: number, max: number): number {
   return min + Math.random() * (max - min);
 }
